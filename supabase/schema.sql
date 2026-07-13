@@ -142,6 +142,31 @@ drop policy if exists "analysis_events insert own" on public.analysis_events;
 create policy "analysis_events insert own" on public.analysis_events
   for insert with check (auth.uid() = user_id);
 
+-- ---------- Timestamp enforcement ----------
+-- The symptom log's value is that its timestamps are set by the server.
+-- This trigger overwrites any client-supplied created_at, so entries and
+-- notes are always stamped by the database clock.
+
+create or replace function public.force_created_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.created_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists force_created_at_symptom_entries on public.symptom_entries;
+create trigger force_created_at_symptom_entries
+  before insert on public.symptom_entries
+  for each row execute function public.force_created_at();
+
+drop trigger if exists force_created_at_symptom_entry_notes on public.symptom_entry_notes;
+create trigger force_created_at_symptom_entry_notes
+  before insert on public.symptom_entry_notes
+  for each row execute function public.force_created_at();
+
 -- ---------- Profile auto-creation on signup ----------
 
 create or replace function public.handle_new_user()
