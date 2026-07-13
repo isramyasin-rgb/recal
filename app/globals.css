@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+  Recal design tokens.
+  Warm white paper, ink-dark text, one crimson accent used sparingly,
+  and a small functional palette for clinical states.
+  All text colors meet WCAG 2.1 AA (4.5:1) on their intended backgrounds.
+*/
+:root {
+  --paper: #fafaf8;
+  --surface: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #504e49;
+  --ink-faint: #6e6b64;
+  --hairline: #e5e2dd;
+  --hairline-strong: #d4d0c8;
+
+  --crimson: #b4123f;
+  --crimson-deep: #8e0e32;
+  --crimson-tint: #faf0f2;
+
+  --flag-ink: #8a5300;
+  --flag-tint: #fbf5ea;
+  --flag-line: #e8d9bc;
+
+  --critical-ink: #b42318;
+  --critical-tint: #fdf1f0;
+  --critical-line: #f0cfcb;
+
+  --ok-ink: #196c43;
+  --ok-tint: #f0f6f2;
+  --ok-line: #cfe2d6;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-crimson: var(--crimson);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-crimson-tint: var(--crimson-tint);
+  --color-flag-ink: var(--flag-ink);
+  --color-flag-tint: var(--flag-tint);
+  --color-flag-line: var(--flag-line);
+  --color-critical-ink: var(--critical-ink);
+  --color-critical-tint: var(--critical-tint);
+  --color-critical-line: var(--critical-line);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-tint: var(--ok-tint);
+  --color-ok-line: var(--ok-line);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  /* Tight, consistent type scale: 14 / 16 / 20 / 28 / 40 */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 1.15;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
